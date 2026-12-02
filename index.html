@@ -2,145 +2,166 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XAX Store | Oyun Mağazası</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAX Store | Oyun Mağazası</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #0b0b0b;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-
-        header {
-            background: #111;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #c9a227;
-        }
-
-        .logo {
-            color: #d4af37;
-            font-size: 27px;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        nav a:hover {
-            color: #d4af37;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            background: linear-gradient(135deg, #171717, #090909);
-        }
-
-        .hero h1 {
-            color: #d4af37;
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: #ccc;
-            margin-bottom: 25px;
-        }
-
-        .button {
-            display: inline-block;
-            background: #d4af37;
-            color: black;
-            padding: 13px 28px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .products {
-            padding: 60px 8%;
-            text-align: center;
-        }
-
-        .products h2 {
-            color: #d4af37;
-            margin-bottom: 30px;
-        }
-
-        .product-card {
-            background: #181818;
-            border: 1px solid #333;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 300px;
-            margin: auto;
-        }
-
-        .product-card h3 {
-            margin-bottom: 12px;
-        }
-
-        .product-card p {
-            color: #aaa;
-            margin-bottom: 20px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #111;
-            color: #888;
-            margin-top: 60px;
-        }
-    </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0b0b;color:white;font-family:Arial,sans-serif}
+header{background:#111;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9a227;flex-wrap:wrap;gap:15px}
+.logo{color:#d4af37;font-size:27px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:16px;cursor:pointer}
+nav a:hover{color:#d4af37}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(135deg,#171717,#090909)}
+.hero h1{color:#d4af37;font-size:45px;margin-bottom:15px}
+.hero p{color:#ccc;margin-bottom:25px}
+.button{display:inline-block;background:#d4af37;color:black;padding:13px 28px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.products{padding:60px 8%;text-align:center}
+.products h2{color:#d4af37;margin-bottom:30px}
+.product-card{background:#181818;border:1px solid #333;padding:30px;border-radius:12px;max-width:300px;margin:auto}
+.product-card h3{margin-bottom:12px}
+.product-card p{color:#aaa;margin-bottom:20px}
+footer{text-align:center;padding:25px;background:#111;color:#888;margin-top:60px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;justify-content:center;align-items:center;padding:15px}
+.modal-box{background:#171717;border:1px solid #d4af37;border-radius:12px;padding:30px;width:100%;max-width:400px;position:relative}
+.modal-box h2{text-align:center;color:#d4af37;margin-bottom:22px}
+.modal-box input{width:100%;padding:13px;margin-bottom:13px;background:#252525;border:1px solid #555;border-radius:6px;color:white}
+.modal-box button{width:100%;margin-top:8px}
+.close{position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.switch{text-align:center;margin-top:18px;color:#ccc;font-size:14px}
+.switch a{color:#d4af37;cursor:pointer}
+#message{text-align:center;margin-top:14px;color:#d4af37;font-size:14px}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">XAX STORE</div>
+<header>
+<div class="logo">XAX STORE</div>
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#urunler">Oyunlar</a>
+<a href="#iletisim">İletişim</a>
+<a id="openLogin">Giriş Yap</a>
+<a id="openRegister">Kayıt Ol</a>
+</nav>
+</header>
 
-        <nav>
-            <a href="#">Ana Sayfa</a>
-            <a href="#urunler">Oyunlar</a>
-            <a href="#iletisim">İletişim</a>
-        </nav>
-    </header>
+<section class="hero">
+<h1>XAX STORE</h1>
+<p>Dijital oyun dünyasına hoş geldin!</p>
+<a href="#urunler" class="button">Oyunları Keşfet</a>
+</section>
 
-    <section class="hero">
-        <h1>XAX STORE</h1>
-        <p>Dijital oyun dünyasına hoş geldin!</p>
-        <a href="#urunler" class="button">Oyunları Keşfet</a>
-    </section>
+<section class="products" id="urunler">
+<h2>Öne Çıkan Oyunlar</h2>
+<div class="product-card">
+<h3>Oyun Mağazamız</h3>
+<p>Çok yakında en sevdiğin oyunlar burada!</p>
+<a href="#iletisim" class="button">Yakında</a>
+</div>
+</section>
 
-    <section class="products" id="urunler">
-        <h2>Öne Çıkan Oyunlar</h2>
+<footer id="iletisim">
+<p>© 2026 XAX Store - Tüm hakları saklıdır.</p>
+</footer>
 
-        <div class="product-card">
-            <h3>Oyun Mağazamız</h3>
-            <p>Çok yakında en sevdiğin oyunlar burada!</p>
-            <a href="#iletisim" class="button">Yakında</a>
-        </div>
-    </section>
+<div class="modal" id="authModal">
+<div class="modal-box">
+<button class="close" id="closeModal">×</button>
 
-    <footer id="iletisim">
-        <p>© 2026 XAX Store - Tüm hakları saklıdır.</p>
-        
-    </footer>
-<script type="module" src="./firebase.js"></script>
+<div id="loginForm">
+<h2>Giriş Yap</h2>
+<input id="loginEmail" type="email" placeholder="E-posta adresi">
+<input id="loginPassword" type="password" placeholder="Şifre">
+<button class="button" id="loginButton">GİRİŞ YAP</button>
+<p class="switch">Hesabın yok mu? <a id="showRegister">Kayıt Ol</a></p>
+</div>
+
+<div id="registerForm" style="display:none">
+<h2>Hesap Oluştur</h2>
+<input id="username" type="text" placeholder="Kullanıcı adı">
+<input id="registerEmail" type="email" placeholder="E-posta adresi">
+<input id="registerPassword" type="password" placeholder="Şifre">
+<input id="confirmPassword" type="password" placeholder="Şifre tekrarı">
+<button class="button" id="registerButton">KAYIT OL</button>
+<p class="switch">Hesabın var mı? <a id="showLogin">Giriş Yap</a></p>
+</div>
+
+<p id="message"></p>
+</div>
+</div>
+
+<script type="module">
+import { registerUser, loginUser } from "./auth.js";
+
+const modal = document.getElementById("authModal");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+function openModal(register = false) {
+modal.style.display = "flex";
+loginForm.style.display = register ? "none" : "block";
+registerForm.style.display = register ? "block" : "none";
+message.textContent = "";
+}
+
+document.getElementById("openLogin").onclick = () => openModal(false);
+document.getElementById("openRegister").onclick = () => openModal(true);
+document.getElementById("showRegister").onclick = () => openModal(true);
+document.getElementById("showLogin").onclick = () => openModal(false);
+document.getElementById("closeModal").onclick = () => modal.style.display = "none";
+
+document.getElementById("loginButton").onclick = async () => {
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+
+if (!email || !password) {
+message.textContent = "Lütfen tüm alanları doldur.";
+return;
+}
+
+try {
+await loginUser(email, password);
+message.textContent = "Giriş başarılı!";
+} catch (error) {
+message.textContent = "Giriş başarısız. Bilgilerini kontrol et.";
+console.error(error);
+}
+};
+
+document.getElementById("registerButton").onclick = async () => {
+const username = document.getElementById("username").value.trim();
+const email = document.getElementById("registerEmail").value.trim();
+const password = document.getElementById("registerPassword").value;
+const confirm = document.getElementById("confirmPassword").value;
+
+if (!username || !email || !password || !confirm) {
+message.textContent = "Lütfen tüm alanları doldur.";
+return;
+}
+
+if (password !== confirm) {
+message.textContent = "Şifreler eşleşmiyor.";
+return;
+}
+
+if (password.length < 6) {
+message.textContent = "Şifre en az 6 karakter olmalı.";
+return;
+}
+
+try {
+await registerUser(username, email, password);
+message.textContent = "Hesabın başarıyla oluşturuldu!";
+} catch (error) {
+message.textContent = "Kayıt başarısız. E-posta adresini kontrol et.";
+console.error(error);
+}
+};
+</script>
+
 </body>
 </html>
